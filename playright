@@ -1,0 +1,24 @@
+const { chromium } = require('playwright');
+
+(async () => {
+
+    const browser = await chromium.launch({ headless: false });
+
+    const page = await browser.newPage();
+
+    // Open website
+    await page.goto('https://www.tutorialspoint.com/selenium/practice/text-box.php');
+
+    // Enter Full Name
+    await page.locator('#fullname').fill('Sanjay');
+
+    // Enter Password
+    await page.locator('#password').fill('Sanjay@123');
+
+    // Click Submit button
+    await page.getByRole('button', { name: 'Submit' }).click();
+
+    // Close browser
+    await browser.close();
+
+})();
